@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- If you like this, leave it, just delete the comments. -->
+  <!-- <div id="fps-counter" style="position: fixed; top: 10px; left: 10px; z-index: 9999; background: rgba(0, 0, 0, 0.7); color: #00ff00; font-family: monospace; font-size: 16px; padding: 5px 10px; border-radius: 4px; pointer-events: none;">
+    FPS: <span id="fps-display">--</span>
+</div>
+
+<script>
+    (function(){
+        const fpsElem = document.getElementById("fps-display");
+        let frameCount = 0;
+        let lastTime = performance.now();
+
+        function updateFPS() {
+            const now = performance.now();
+            frameCount++;
+
+          
+            if (now >= lastTime + 1000) {
+                fpsElem.innerText = frameCount; 
+                frameCount = 0;                 
+                lastTime = now;                 
+            }
+
+            requestAnimationFrame(updateFPS);
+        }
+
+        updateFPS();
+    })();
+</script>  -->
+
+<!-- 
+<div id="fps-test-container" style="position: fixed; top: 10px; right: 10px; width: 150px; background: rgba(0, 0, 0, 0.8); border: 1px solid #444; padding: 10px; border-radius: 8px; font-family: 'Courier New', monospace; z-index: 10000; pointer-events: none;">
+    <div style="color: #00ff00; font-size: 14px; margin-bottom: 5px; font-weight: bold;">
+        Performance: <span id="fps-num">0</span>
+    </div>
+    <canvas id="fps-graph" width="130" height="40" style="display: block;"></canvas>
+</div>
+
+<script>
+    (function() {
+        const fpsNum = document.getElementById('fps-num');
+        const canvas = document.getElementById('fps-graph');
+        const ctx = canvas.getContext('2d');
+        
+        let frameCount = 0;
+        let lastTime = performance.now();
+        let fpsHistory = new Array(canvas.width).fill(0); 
+
+        function draw() {
+            const now = performance.now();
+            frameCount++;
+
+            if (now >= lastTime + 1000) {
+                const currentFPS = frameCount;
+                fpsNum.innerText = currentFPS;
+
+              
+                if (currentFPS > 50) fpsNum.style.color = "#00ff00"; 
+                else if (currentFPS > 30) fpsNum.style.color = "#ffff00"; 
+                else fpsNum.style.color = "#ff0000";
+
+               
+                fpsHistory.push(currentFPS);
+                fpsHistory.shift();
+                
+                renderGraph();
+
+                frameCount = 0;
+                lastTime = now;
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        function renderGraph() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.strokeStyle = fpsNum.style.color;
+            ctx.lineWidth = 2;
+
+            for (let i = 0; i < fpsHistory.length; i++) {
+                const x = i;
+                const y = canvas.height - (fpsHistory[i] / 100) * canvas.height;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+        }
+
+        draw();
+    })();
+</script> -->
+
+<div id="test-bench" style="position: fixed; top: 20px; left: 20px; background: rgba(20, 20, 20, 0.9); color: white; padding: 20px; border-radius: 12px; font-family: sans-serif; border: 2px solid #444; z-index: 10000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+    <h3 style="margin: 0 0 10px 0; color: #00d4ff;">FPS Stress Tester</h3>
+    
+    <div style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">
+        FPS: <span id="fps-val" style="color: #00ff00;">--</span>
+    </div>
+
+    <div style="margin-bottom: 15px; font-size: 14px; color: #bbb;">
+        ობიექტების რაოდენობა: <span id="obj-count">0</span>
+    </div>
+
+    <button onclick="addObjects(100)" style="background: #00d4ff; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-right: 5px;">+100 ობიექტი</button>
+    <button onclick="resetTest()" style="background: #ff4747; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; color: white;">Reset</button>
+</div>
+
+<div id="canvas-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999;"></div>
+
+<script>
+    let objects = [];
+    const container = document.getElementById('canvas-container');
+    const fpsDisplay = document.getElementById('fps-val');
+    const countDisplay = document.getElementById('obj-count');
+    
+    let frameCount = 0;
+    let lastTime = performance.now();
+
+    function addObjects(num) {
+        for (let i = 0; i < num; i++) {
+            const el = document.createElement('div');
+            el.style.position = 'absolute';
+            el.style.width = '20px';
+            el.style.height = '20px';
+            el.style.background = `hsl(${Math.random() * 360}, 70%, 50%)`;
+            el.style.borderRadius = '3px';
+            
+            const obj = {
+                element: el,
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                dx: (Math.random() - 0.5) * 10,
+                dy: (Math.random() - 0.5) * 10
+            };
+            
+            container.appendChild(el);
+            objects.push(obj);
+        }
+        countDisplay.innerText = objects.length;
+    }
+
+    function resetTest() {
+        container.innerHTML = '';
+        objects = [];
+        countDisplay.innerText = '0';
+    }
+
+    function animate() {
+        const now = performance.now();
+        frameCount++;
+
+        if (now >= lastTime + 1000) {
+            fpsDisplay.innerText = frameCount;
+            fpsDisplay.style.color = frameCount < 30 ? '#ff4747' : (frameCount < 55 ? '#ffcc00' : '#00ff00');
+            frameCount = 0;
+            lastTime = now;
+        }
+
+        
+        for (let i = 0; i < objects.length; i++) {
+            const o = objects[i];
+            o.x += o.dx;
+            o.y += o.dy;
+
+            
+            if (o.x <= 0 || o.x >= window.innerWidth - 20) o.dx *= -1;
+            if (o.y <= 0 || o.y >= window.innerHeight - 20) o.dy *= -1;
+
+            o.element.style.transform = `translate(${o.x}px, ${o.y}px)`;
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
+
+
